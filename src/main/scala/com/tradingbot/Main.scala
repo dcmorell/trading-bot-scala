@@ -3,7 +3,10 @@ package com.tradingbot
 object Main extends App {
   import akka.actor.typed.ActorSystem
 
-  implicit val system: ActorSystem[BotGuardian.Command] = ActorSystem(BotGuardian(), "TradingBotSystem")
+  val cfg = com.tradingbot.core.config.BotConfig.load() // adjust to your config
+
+  implicit val system: ActorSystem[BotGuardian.Command] =
+    ActorSystem(BotGuardian(cfg), "TradingBotSystem")
 
   // Start metrics server
   MetricsServer.start()
